@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <h1>Manage Courses</h1>
+  <a href="/add-course" class="btn-primary">+ Add New Course</a>
+</section>
+
+<div class="course-grid">
+  <% courses.forEach(course => { %>
+    <div class="course-card">
+      <img src="<%= course.thumbnail %>" alt="Course Thumbnail">
+      <h2><%= course.title %></h2>
+      <p><%= course.description %></p>
+      <p><strong>Author:</strong> <%= course.author %></p>
+      <p><small>Created on: <%= new Date(course.createdAt).toLocaleDateString() %></small></p>
+
+      <h4>Videos:</h4>
+      <ul>
+        <% course.videos.forEach(v => { %>
+          <li><strong><%= v.title %></strong> — <%= v.description %></li>
+        <% }) %>
+      </ul>
+
+      <h4>Materials:</h4>
+      <ul>
+        <% course.materials.forEach(m => { %>
+          <li><a href="<%= m.filePath %>" target="_blank"><%= m.name %></a></li>
+        <% }) %>
+      </ul>
+
+      <div class="course-actions">
+  <a href="/course/<%= course._id %>" class="btn-primary">View</a>
+  <form method="POST" action="/delete-course/<%= course._id %>" style="display:inline;">
+    <button class="btn-secondary">Delete</button>
+  </form>
+</div>
+
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

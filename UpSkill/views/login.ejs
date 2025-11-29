@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<section class="form-section">
+  <h1>Login to Your Account</h1>
+  <form method="POST" action="/login">
+    <input type="text" name="email" placeholder="Email or Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <select name="role">
+      <option>Learner</option>
+      <option>Admin</option>
+    </select>
+    <button class="btn-primary" type="submit">Login</button>
+  </form>
+  <p>Don’t have an account? <a href="/signup">Sign up</a></p>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<div class="manage-container">
+  <h1>Manage Learners</h1>
+  <p>View all registered learners below:</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>Age</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% learners.forEach(u => { %>
+        <tr>
+          <td><%= u.username %></td>
+          <td><%= u.email %></td>
+          <td><%= u.contact %></td>
+          <td><%= u.age %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

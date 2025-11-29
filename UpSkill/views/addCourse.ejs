@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+
+<section class="form-section">
+  <h1>Add New Course</h1>
+
+  <form method="POST" action="/add-course" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Course Title" required>
+    <textarea name="description" placeholder="Course Description" rows="4" required></textarea>
+    <input type="text" name="author" placeholder="Author Name" required>
+
+    <label>Thumbnail:</label>
+    <input type="file" name="thumbnail" accept="image/*">
+
+    <h3>Upload Course Videos</h3>
+    <div id="video-container">
+      <div class="video-block">
+        <input type="text" name="videoTitles" placeholder="Video Title">
+        <input type="text" name="videoDescriptions" placeholder="Video Description">
+        <input type="file" name="videos" accept="video/*">
+      </div>
+    </div>
+    <button type="button" id="add-video" class="btn-secondary">+ Add Another Video</button>
+
+    <h3>Upload Course Materials (PDFs, Docs, Images)</h3>
+    <input type="file" name="materials" multiple>
+
+    <button class="btn-primary" type="submit">Add Course</button>
+  </form>
+
+  <a href="/dashboard" class="btn-secondary">Back to Dashboard</a>
+</section>
+
+<script>
+  // JS to dynamically add more video input fields
+  document.getElementById('add-video').addEventListener('click', () => {
+    const container = document.getElementById('video-container');
+    const block = document.createElement('div');
+    block.classList.add('video-block');
+    block.innerHTML = `
+      <input type="text" name="videoTitles" placeholder="Video Title">
+      <input type="text" name="videoDescriptions" placeholder="Video Description">
+      <input type="file" name="videos" accept="video/*">
+    `;
+    container.appendChild(block);
+  });
+</script>
+
+<%- include('partials/footer') %>

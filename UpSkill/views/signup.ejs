@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+<section class="form-section">
+  <h1>Create an Account</h1>
+  <form method="POST" action="/signup" enctype="multipart/form-data">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="contact" placeholder="Contact" required>
+    <input type="number" name="age" placeholder="Age" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <label>Profile Picture</label>
+    <input type="file" name="profilePic">
+    <select name="role">
+      <option>Learner</option>
+      <option>Admin</option>
+    </select>
+    <button class="btn-primary" type="submit">Sign Up</button>
+  </form>
+  <p>Already have an account? <a href="/login">Login</a></p>
+</section>
+
+<%- include('partials/footer') %>

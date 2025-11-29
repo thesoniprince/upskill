@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <h1>All Courses</h1>
+  <p>Browse and start learning for free!</p>
+</section>
+
+<div class="course-grid">
+  <% courses.forEach(course => { %>
+    <div class="course-card">
+      <img src="<%= course.thumbnail %>" alt="Course Thumbnail">
+      <h2><%= course.title %></h2>
+      <p><%= course.description %></p>
+      <% if (user) { %>
+        <form method="POST" action="/enroll/<%= course._id %>">
+          <button class="btn-primary">Enroll</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn-secondary">Login to Enroll</a>
+      <% } %>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,133 @@
+<%- include('partials/header') %>
+
+<section class="course-view">
+  <div class="course-header">
+    <img src="<%= course.thumbnail %>" alt="Course Thumbnail" class="course-banner">
+    <div class="course-details">
+      <h1><%= course.title %></h1>
+      <p><%= course.description %></p>
+      <p><strong>Author:</strong> <%= course.author %></p>
+      <p><small>Created on: <%= new Date(course.createdAt).toLocaleDateString() %></small></p>
+    </div>
+  </div>
+
+  <div class="course-content">
+    <h2>📺 Course Videos</h2>
+    <% if (course.videos && course.videos.length > 0) { %>
+      <div class="course-media">
+        <% course.videos.forEach(video => { 
+             const viewed = userProgress?.watchedVideos?.includes(video.filePath);
+        %>
+          <div class="video-container <%= viewed ? 'viewed' : '' %>">
+            <h3><%= video.title %> <%= viewed ? '✅' : '' %></h3>
+            <p><%= video.description %></p>
+            <video controls class="responsive-video" data-id="<%= video.filePath %>">
+              <source src="<%= video.filePath %>" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p>No videos uploaded yet.</p>
+    <% } %>
+
+    <h2>📘 Course Materials</h2>
+    <% if (course.materials && course.materials.length > 0) { %>
+      <div class="course-media">
+        <% course.materials.forEach(file => { 
+             const viewed = userProgress?.viewedMaterials?.includes(file.filePath);
+        %>
+          <% if (['.jpg', '.jpeg', '.png'].includes(file.fileType)) { %>
+            <div class="image-container <%= viewed ? 'viewed' : '' %>">
+              <h4><%= file.name %> <%= viewed ? '✅' : '' %></h4>
+              <img src="<%= file.filePath %>" alt="<%= file.name %>"
+                   class="responsive-media material-item"
+                   data-id="<%= file.filePath %>" data-type="material">
+            </div>
+          <% } else if (file.fileType === '.pdf') { %>
+            <div class="pdf-container <%= viewed ? 'viewed' : '' %>">
+              <h4><%= file.name %> <%= viewed ? '✅' : '' %></h4>
+              <iframe src="<%= file.filePath %>" class="responsive-pdf material-item"
+                      data-id="<%= file.filePath %>" data-type="material"></iframe>
+            </div>
+          <% } else { %>
+            <div class="file-container <%= viewed ? 'viewed' : '' %>">
+              <a href="<%= file.filePath %>" target="_blank"
+                 class="btn-secondary material-item"
+                 data-id="<%= file.filePath %>" data-type="material">
+                Download <%= file.name %> <%= viewed ? '✅' : '' %>
+              </a>
+            </div>
+          <% } %>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p>No materials uploaded yet.</p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+
+<script>
+  // ✅ Track video completion (updates after 80% watched)
+  document.querySelectorAll('video').forEach(video => {
+    video.addEventListener('timeupdate', async () => {
+      const progress = (video.currentTime / video.duration) * 100;
+      if (progress >= 80 && !video.dataset.marked) {
+        video.dataset.marked = true; // Prevent multiple updates
+        const resourceId = video.dataset.id;
+
+        try {
+          const res = await fetch(`/course/<%= course._id %>/progress`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ resourceId, type: 'video' })
+          });
+          if (res.ok) {
+            const container = video.closest('.video-container');
+            container.classList.add('viewed');
+            const heading = container.querySelector('h3');
+            if (!heading.innerText.includes('✅')) heading.innerText += ' ✅';
+          }
+        } catch (e) {
+          console.error('Error updating progress:', e);
+        }
+      }
+    });
+  });
+
+  //  Track material interactions
+  document.querySelectorAll('.material-item').forEach(item => {
+    item.addEventListener('click', async () => {
+      const resourceId = item.dataset.id;
+      try {
+        const res = await fetch(`/course/<%= course._id %>/progress`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ resourceId, type: 'material' })
+        });
+        if (res.ok) {
+          const container = item.closest('div');
+          container.classList.add('viewed');
+          const heading = container.querySelector('h4');
+          if (heading && !heading.innerText.includes('✅')) heading.innerText += ' ✅';
+        }
+      } catch (e) {
+        console.error('Error marking material:', e);
+      }
+    });
+  });
+</script>
+
+<style>
+  .viewed {
+    border: 2px solid var(--accent-light);
+    background-color: rgba(0, 191, 166, 0.08);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .viewed h3, .viewed h4 {
+    color: var(--accent-light);
+  }
+</style>

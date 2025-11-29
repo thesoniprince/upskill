@@ -1,0 +1,101 @@
+<%- include('partials/header') %>
+
+<section class="dashboard-container">
+  <h1>Edit Course</h1>
+  <p style="color:#aaa;">Modify course information, videos, materials & thumbnail.</p>
+
+  <!-- BASIC INFO -->
+  <form method="POST" action="/edit-course/<%= course._id %>/basic" class="form-section">
+    <h2>Basic Details</h2>
+    <input type="text" name="title" value="<%= course.title %>" required>
+    <textarea name="description" rows="4" required><%= course.description %></textarea>
+    <input type="text" name="author" value="<%= course.author %>" required>
+    <button class="btn-primary">Save Changes</button>
+  </form>
+
+  <!-- THUMBNAIL -->
+  <form method="POST" action="/edit-course/<%= course._id %>/thumbnail" 
+        enctype="multipart/form-data"
+        class="form-section">
+    <h2>Thumbnail</h2>
+    <img src="<%= course.thumbnail %>" style="width:200px;border-radius:8px;margin-bottom:10px;">
+    <input type="file" name="thumbnail" accept="image/*">
+    <button class="btn-primary">Update Thumbnail</button>
+  </form>
+
+  <!-- VIDEOS -->
+  <div class="form-section">
+    <h2>Videos</h2>
+
+    <% course.videos.forEach(v => { %>
+      <div class="video-edit-block">
+        <p><strong><%= v.title %></strong></p>
+        <p style="color:#999;"><%= v.description %></p>
+
+        <form method="POST" action="/edit-course/<%= course._id %>/delete-video">
+          <input type="hidden" name="filePath" value="<%= v.filePath %>">
+          <button class="btn-secondary">Delete Video</button>
+        </form>
+      </div>
+    <% }) %>
+
+    <!-- Add Video -->
+    <form method="POST" action="/edit-course/<%= course._id %>/add-video" 
+          enctype="multipart/form-data"
+          class="add-video-block">
+      <h3>Add New Video</h3>
+      <input type="text" name="title" placeholder="Video Title">
+      <input type="text" name="description" placeholder="Short description">
+      <input type="file" name="video" accept="video/*">
+      <button class="btn-primary">Upload Video</button>
+    </form>
+  </div>
+
+  <!-- MATERIALS -->
+  <div class="form-section">
+    <h2>Materials</h2>
+
+    <% course.materials.forEach(m => { %>
+      <div class="material-edit-block">
+        <p><strong><%= m.name %></strong></p>
+
+        <form method="POST" action="/edit-course/<%= course._id %>/delete-material">
+          <input type="hidden" name="filePath" value="<%= m.filePath %>">
+          <button class="btn-secondary">Delete</button>
+        </form>
+      </div>
+    <% }) %>
+
+    <!-- Add Material -->
+    <form method="POST" action="/edit-course/<%= course._id %>/add-material" 
+          enctype="multipart/form-data"
+          class="add-material-block">
+      <h3>Add New Material</h3>
+      <input type="file" name="material">
+      <button class="btn-primary">Upload Material</button>
+    </form>
+  </div>
+
+  <a href="/manage-courses" class="btn-secondary">← Back</a>
+</section>
+
+<%- include('partials/footer') %>
+
+<style>
+  .video-edit-block,
+  .material-edit-block {
+    background:#1b1b1b;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:12px;
+    border-left:3px solid var(--accent);
+  }
+
+  .add-video-block,
+  .add-material-block {
+    margin-top:20px;
+    padding:20px;
+    background:#111;
+    border-radius:8px;
+  }
+</style>

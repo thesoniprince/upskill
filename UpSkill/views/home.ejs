@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Welcome to <span style="color: var(--accent-light);">Upskill LMS</span></h1>
+  <p>Empowering learners and educators through free, modern, and intuitive learning experiences.</p>
+  <a href="/courses" class="btn-primary">Explore Courses</a>
+</section>
+
+<!-- Dynamic Statistics Strip -->
+<section class="stats-strip">
+  <div class="stat-box">
+    <h2><%= stats.courseCount || 0 %></h2>
+    <p>Courses Available</p>
+  </div>
+  <div class="stat-box">
+    <h2><%= stats.learnerCount || 0 %></h2>
+    <p>Learners Enrolled</p>
+  </div>
+  <div class="stat-box">
+    <h2><%= stats.adminCount || 0 %></h2>
+    <p>Admins Managing</p>
+  </div>
+  <div class="stat-box">
+    <h2><%= stats.messageCount || 0 %></h2>
+    <p>Messages Received</p>
+  </div>
+</section>
+
+<!-- Platform Description -->
+<section class="features">
+  <div class="feature">
+    <h2>Learn Freely</h2>
+    <p>Upskill LMS provides a growing collection of free courses across multiple domains — designed for students, professionals, and lifelong learners.</p>
+  </div>
+  <div class="feature">
+    <h2>Grow Confidently</h2>
+    <p>Track your course progress, learn at your pace, and gain practical knowledge with real-world materials like videos, PDFs, and interactive lessons.</p>
+  </div>
+  <div class="feature">
+    <h2>Succeed Continuously</h2>
+    <p>Empowering both learners and educators to create, share, and explore — without boundaries or costs.</p>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="hero" style="background: linear-gradient(180deg, #0d0d0d, #111); margin-top: 40px;">
+  <h2>Join a growing community of learners today.</h2>
+  <a href="/signup" class="btn-primary">Get Started</a>
+</section>
+
+<%- include('partials/footer') %>

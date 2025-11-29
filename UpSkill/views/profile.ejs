@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<section class="profile-container">
+  <div class="profile-info">
+    <!-- ✅ Profile picture fixed for consistent size -->
+    <img src="<%= user.profilePic %>" class="profile-pic-large" alt="Profile Picture">
+
+    <h2><%= user.username %></h2>
+    <p><%= user.email %></p>
+    <p>Age: <%= user.age %></p>
+    <p>Role: <%= user.role %></p>
+
+    <form method="POST" action="/profile/edit">
+      <input type="text" name="username" value="<%= user.username %>">
+      <input type="email" name="email" value="<%= user.email %>">
+      <input type="number" name="age" value="<%= user.age %>">
+      <input type="password" name="password" value="<%= user.password %>">
+      <button class="btn-primary">Update Profile</button>
+    </form>
+
+    <a href="/logout" class="btn-secondary logout-btn">Logout</a>
+
+    <% if (user.role === 'Admin') { %>
+      <div class="admin-links">
+        <a href="/dashboard" class="btn-primary">Dashboard</a>
+        <a href="/add-course" class="btn-primary">Add Course</a>
+        <a href="/manage-courses" class="btn-primary">Manage Courses</a>
+        <a href="/manage-learners" class="btn-primary">Manage Learners</a>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="enrolled-courses">
+    <h3>Your Courses</h3>
+    <% if (user.enrolledCourses.length === 0) { %>
+      <p style="text-align:center;">You haven’t enrolled in any courses yet.</p>
+    <% } else { %>
+      <div class="course-grid">
+        <% user.enrolledCourses.forEach(course => { %>
+          <div class="course-card">
+            <img src="<%= course.thumbnail %>" alt="<%= course.title %> Thumbnail">
+            <h4><%= course.title %></h4>
+
+            <!-- ✅ Uniform button container -->
+            <div class="course-actions">
+              <a href="/course/<%= course._id %>" class="btn-primary btn-uniform">View</a>
+              <form method="POST" action="/unenroll/<%= course._id %>">
+                <button type="submit" class="btn-secondary btn-uniform">Unenroll</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

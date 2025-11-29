@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Welcome, <%= user.username %>!</h1>
+    <p>Your learning journey at Upskill</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" id="enrolledCard">
+      <h2><%= totalCourses %></h2>
+      <p>Courses Enrolled</p>
+    </div>
+    <div class="stat-card" id="completedCard">
+      <h2><%= completedCourses %></h2>
+      <p>Courses Completed</p>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <h2>📊 Course Progress</h2>
+    <% if (progressData.length === 0) { %>
+      <p>You haven't enrolled in any courses yet.</p>
+    <% } else { %>
+      <% progressData.forEach(course => { %>
+        <div class="course-progress" onclick="window.location.href='/course/<%= course.id %>'">
+          <h4><%= course.title %> — by <%= course.author %></h4>
+          <p><%= course.progress %>% Completed</p>
+          <div class="progress-bar">
+            <div class="progress-bar-inner" style="width:<%= course.progress %>%;"></div>
+          </div>
+          <% if (course.completed) { %>
+            <p style="color: var(--accent-light); font-weight: bold;">
+              🎉 Completed on <%= course.completedAt %>
+            </p>
+          <% } %>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+
+<!-- ✅ Completed Courses Modal -->
+<div id="completedModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>🎓 Completed Courses</h2>
+    <ul>
+      <% progressData.filter(c => c.completed).forEach(course => { %>
+        <li>
+          <strong><%= course.title %></strong> — <%= course.author %><br>
+          <small>Completed on <%= course.completedAt %></small><br>
+          <a href="/course/<%= course.id %>" class="btn-secondary">View Course</a>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // Modal handling
+  const modal = document.getElementById('completedModal');
+  const btn = document.getElementById('completedCard');
+  const closeBtn = document.querySelector('.close');
+
+  if (btn && modal && closeBtn) {
+    btn.addEventListener('click', () => modal.style.display = 'block');
+    closeBtn.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  }
+
+  // Auto-refresh progress every 30 seconds
+  setInterval(() => {
+    fetch('/learner-dashboard')
+      .then(() => window.location.reload());
+  }, 30000);
+</script>
+
+<%- include('partials/footer') %>

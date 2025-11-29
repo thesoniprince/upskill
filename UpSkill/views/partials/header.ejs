@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upskill LMS</title>
+  <link rel="stylesheet" href="/css/style.css"> <!-- ✅ Links your stylesheet -->
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container">
+      <!-- Logo -->
+      <a href="/" class="logo">Upskill</a>
+
+      <!-- Navigation + Auth/Profile Section -->
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="/" class="<%= (typeof page !== 'undefined' && page === 'home') ? 'active' : '' %>">Home</a>
+          <a href="/courses" class="<%= (typeof page !== 'undefined' && page === 'courses') ? 'active' : '' %>">Courses</a>
+          <a href="/about" class="<%= (typeof page !== 'undefined' && page === 'about') ? 'active' : '' %>">About</a>
+          <a href="/contact" class="<%= (typeof page !== 'undefined' && page === 'contact') ? 'active' : '' %>">Contact</a>
+        </nav>
+
+        <!-- Admin & Learner Navigation Buttons -->
+        <% if (typeof user !== 'undefined' && user) { %>
+          <% if (user.role === 'Admin') { %>
+            <a href="/dashboard" class="nav-link-btn">Dashboard</a>
+            <a href="/manage-courses" class="nav-link-btn">Manage Courses</a>
+            <a href="/manage-learners" class="nav-link-btn">Manage Learners</a>
+          <% } else if (user.role === 'Learner') { %>
+            <a href="/learner-dashboard" class="nav-link-btn">Dashboard</a>
+          <% } %>
+        <% } %>
+
+        <!-- Auth Button or Profile Picture -->
+        <% if (!user) { %>
+          <a href="/login" class="auth-btn">Login / Signup</a>
+        <% } else { %>
+          <a href="/profile">
+            <img src="<%= user.profilePic %>" class="profile-pic" alt="Profile Picture">
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </header>

@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>Contact <span style="color: var(--accent-light);">Upskill LMS</span></h1>
+  <p>We’d love to hear from you! Whether you have questions, feedback, or partnership ideas — reach out to us below.</p>
+</section>
+
+<section class="contact-container">
+  <div class="contact-info">
+    <h2>Our Office</h2>
+    <p><strong>Upskill LMS Headquarters</strong></p>
+    <p>123 Innovation Avenue,<br>
+       Knowledge City, Pune, India</p>
+    <p><strong>Email:</strong> contact@upskilllms.com</p>
+    <p><strong>Phone:</strong> +91 98765 43210</p>
+    <p><strong>Working Hours:</strong> Mon - Sat | 9:00 AM - 6:00 PM</p>
+  </div>
+
+  <div class="contact-form-section">
+    <h2>Get in Touch</h2>
+    <form action="/contact" method="POST" class="contact-form">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group half">
+          <label for="phone">Contact Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter your contact number" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="age">Age *</label>
+          <input type="number" id="age" name="age" placeholder="Enter your age" required>
+        </div>
+        <div class="form-group half">
+          <label for="institution">Institution Name (if applicable)</label>
+          <input type="text" id="institution" name="institution" placeholder="Institution Name">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="business">Business Name (if applicable)</label>
+        <input type="text" id="business" name="business" placeholder="Your Business Name">
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Why do you want to contact us? *</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="Write your reason..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label><input type="checkbox" name="donation" value="yes"> I want to make a donation</label>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Donation Amount (optional)</label>
+        <input type="number" id="amount" name="amount" placeholder="Enter amount (INR)">
+      </div>
+
+      <div class="form-group">
+        <label><input type="checkbox" name="callback" value="yes"> Please call me back</label>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Additional Message (optional)</label>
+        <textarea id="message" name="message" rows="4" placeholder="Write anything else you'd like us to know..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">Submit</button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
